@@ -1,6 +1,10 @@
 node_modules/
 dist/
 work/
+/docs/MARBLE-R3.md
+/docs/MARBLE-SIMULATION.md
+/docs/MARBLE-RACE-REFERENCES.md
+/ranks.json
 .env
 .env.*
 .vercel/

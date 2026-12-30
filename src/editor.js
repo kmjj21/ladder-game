@@ -16,7 +16,7 @@ export function createEditor(id, label, onChange) {
     values.forEach((value,index)=>{
       const row=document.createElement('div'); row.className='entry-row';
       const number=document.createElement('span'); number.textContent=index+1;
-      const input=document.createElement('input'); input.type='text'; input.value=value; input.autocomplete='off'; input.placeholder=id==='names'?'이름을 입력하세요':'결과를 입력하세요'; input.setAttribute('aria-label',label+' '+(index+1));
+      const input=document.createElement('input'); input.type='text'; input.value=value; input.autocomplete='off'; input.placeholder=id==='names'||id==='racers'?'이름을 입력하세요':'결과를 입력하세요'; input.setAttribute('aria-label',label+' '+(index+1));
       const submit=()=>{ const next=[...values]; next[index]=input.value; onChange(next,{kind:'edit',index}); };
       // Keep the model current even before an IME sends compositionend.
       // set(..., {keepFocus:true}) preserves this input and its composition.

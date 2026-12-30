@@ -4,7 +4,7 @@ import path from 'node:path';
 import { networkInterfaces } from 'node:os';
 const root = process.cwd();
 const lan = process.argv.includes('--lan');
-const port = lan ? 5174 : 5173;
+const port = lan ? 5174 : Number(process.env.LADDER_PORT || 5173);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 http.createServer(async (req, res) => {
   try {

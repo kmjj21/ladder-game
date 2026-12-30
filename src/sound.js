@@ -52,7 +52,24 @@ export const unlock = kind => engine.unlock(kind);
 export const tone = (kind, enabled) => engine.tone(kind, enabled);
 export const setSoundEnabled = enabled => engine.setEnabled(enabled);
 export function playTone(context, destination, kind) {
-  const notes = kind === 'finish' ? [392, 494, 587, 784] : kind === 'start' ? [440, 587] : [kind === 'tap' ? 440 : kind === 'swish' ? 440 : 554];
+  const effects = {
+    tick:[780,490,.055,.011], boing:[310,990,.16,.024], rebound:[580,250,.13,.021],
+    count:[670,690,.09,.022], arrive:[860,1230,.11,.018]
+  };
+  if(effects[kind]){
+    const [from,to,duration,volume]=effects[kind],t=context.currentTime;
+    const osc=context.createOscillator(),gain=context.createGain();
+    osc.frequency.setValueAtTime(from,t);
+    osc.frequency.exponentialRampToValueAtTime(to,t+duration);
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(volume,t+.005);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    osc.connect(gain);gain.connect(destination);
+    osc.start(t);osc.stop(t+duration);
+    osc.onended=()=>{osc.disconnect();gain.disconnect();};
+    return;
+  }
+  const notes = kind==='raceFinish'?[523,784,659,1047]:kind === 'finish' ? [392, 494, 587, 784] : kind === 'start' ? [440, 587] : [kind === 'tap' ? 440 : kind === 'swish' ? 440 : 554];
   notes.forEach((freq, i) => {
     const oscillator = context.createOscillator(), gain = context.createGain();
     const time = context.currentTime + i * 0.09;

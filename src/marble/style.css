@@ -1,0 +1,129 @@
+#games{display:flex;margin:0 auto;width:fit-content;border:1px solid #e6e1f4;background:#eeebfa;padding:4px;border-radius:18px;gap:3px}
+#games button{display:flex;gap:7px;align-items:center;justify-content:center;border:none;background:transparent;font-size:14px;padding:10px 16px}
+#games button[aria-pressed=true]{background:#fff;color:#624acb;box-shadow:0 3px 9px #33226c12}
+#games svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#marble{max-width:950px;margin:0 auto 28px}
+#marble .hero{display:block;margin:5px auto 25px}
+#marble .hero h1{margin:12px 0;font-size:clamp(25px,4vw,40px)}
+#marble .hero p,#marble .hero .eyebrow{display:inline-block}
+#marble .hero p{display:block}
+.rules{display:grid;gap:16px;align-content:start}
+.rules label{display:grid;gap:8px;font-weight:700;font-size:14px}
+.rules select,.rules input{width:100%;min-width:0;background:#fcfbff;border:1px solid #e2ddef;border-radius:12px;color:inherit;font:inherit;padding:12px}
+#prizes{max-height:235px;overflow:auto}
+#prizes label{grid-template-columns:45px 1fr;align-items:center;margin:5px}
+.track-art{background:#f0edff;border-radius:15px;overflow:hidden;height:94px}
+.track-art svg{width:100%;height:100%}
+#marble .edit-grid>*{min-width:0}
+#race-note{color:#655b80}
+.marbles.racing .topbar{height:52px}
+.marbles.racing #marble{padding-top:4px}
+.race-hud{display:flex;gap:16px;align-items:center;font-size:14px;height:43px;font-variant-numeric:tabular-nums}
+.race-hud strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6850bc}
+.race-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:14px;height:clamp(350px,calc(100dvh - 225px),780px)}
+#track{cursor:pointer;touch-action:manipulation;display:block;width:100%;height:100%;min-width:0;min-height:0;border-radius:22px}
+#marble .controls{display:flex;justify-content:center;gap:8px;margin:10px 0}
+#marble .controls button{min-width:0;width:auto;padding:10px 14px}
+@media(max-width:700px){
+ #games button{font-size:13px;padding:9px 12px}
+ #marble .edit-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ #marble input,#marble select,#marble textarea{font-size:16px}
+ #marble{padding:12px 10px}
+ .track-art{display:none}
+ .race-grid{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) 52px;gap:6px;height:clamp(364px,calc(100dvh - 232px),740px)}
+ .race-hud{font-size:12px;gap:8px}
+ #marble .controls button{padding:9px;font-size:12px}
+}
+
+.marbles.racing footer{display:none}
+.marbles.racing #marble{margin-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.marbles.racing #arena{overscroll-behavior:contain}
+#arena:fullscreen{padding-inline:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));padding-bottom:env(safe-area-inset-bottom)}
+@media(max-height:500px) and (orientation:landscape){
+ .marbles.racing #games,.marbles.racing .topbar{display:none}
+ .marbles.racing #arena .race-grid{height:calc(100dvh - 126px - env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) minmax(175px,30%);grid-template-rows:100%}
+ .marbles.racing #arena #live{display:block;overflow-y:auto}
+ .marbles.racing #arena #live>div{width:auto;min-height:44px}
+ .marbles.racing #arena #live span{max-height:36px;overflow:auto}
+}
+
+.map-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin-bottom:-10px}
+.map-title button{font-size:21px;width:44px;padding:0;border:none}
+#maps{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:3px 2px 10px}
+#maps button{position:relative;flex:0 0 31%;min-width:103px;font-size:12px;padding:4px 4px 9px;border:2px solid #eeeaf4;scroll-snap-align:start}
+#maps canvas{display:block;width:100%;border-radius:9px;background:#faf5ea;margin-bottom:8px}
+#maps [aria-pressed=true]{border-color:#7862d8;color:#644ac4;background:#f5f2ff}
+#maps [aria-pressed=true]::after{content:'✓';position:absolute;right:4px;top:4px;background:#755ed6;border-radius:50%;color:white;width:18px;line-height:18px}
+#arena{background:#f8f7fc}
+#arena:fullscreen{padding:0 3vw;overflow:auto}
+#arena:fullscreen .race-grid{height:calc(100dvh - 118px)}
+#track{border:3px solid #e0d6ed;background:#faf5ea}
+#arena .controls{flex-wrap:nowrap;gap:5px}
+#arena select{min-width:0;border:1px solid #ddd6ed;background:white;color:#483c63;font:inherit;font-weight:bold;font-size:13px;border-radius:12px;padding:0 9px}
+#expand{font-size:19px!important}
+#race-map{color:#756585}
+@media(max-width:700px){
+ .race-hud{gap:6px;font-size:11px}
+ #arena .controls button,#arena select{font-size:11px;padding:0 4px;white-space:nowrap;min-height:44px}
+ #arena .controls{gap:3px}
+ #race-map{white-space:nowrap}
+ .marbles.racing #games{display:none}
+ .marbles.racing .race-grid{height:clamp(345px,calc(100dvh - 172px - env(safe-area-inset-bottom)),880px)}
+ .marbles.racing #arena:fullscreen .race-grid{height:calc(100dvh - 118px)}
+ #marble .rules{min-width:0;grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:701px){.rules{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:700px){
+ #arena .controls button{padding:0 5px}
+ #arena #expand{min-width:44px}
+}
+
+
+#podium{max-width:690px;margin:20px auto;--orb:30px;padding:clamp(14px,4vw,34px)}
+#podium h2{text-align:center;margin:6px auto;font-size:26px;letter-spacing:-.045em;outline:none}
+.podium-kicker{text-align:center;font-size:11px;letter-spacing:.19em;color:#846dba;font-weight:800}
+#race-record,#race-seed{text-align:center;font-size:12px;color:#716983;line-height:1.65;margin:6px auto 20px;word-break:keep-all}
+#race-seed{margin:17px auto}
+#podium h3{margin:28px 0 10px;font-size:17px}
+#live{--orb:28px;overflow:auto;border:1px solid #ebe7f3;border-radius:17px;background:white;padding:5px}
+:is(#live,#places,#winners)>div,.race-columns{
+ display:grid;grid-template-columns:36px var(--orb) minmax(0,1fr) 26%;gap:12px;
+ align-items:center;min-height:52px;padding:9px 12px;overflow-wrap:anywhere;
+ font-size:15px;line-height:1.45;letter-spacing:-.015em;font-weight:600;color:#38324d;font-variant-numeric:tabular-nums
+}
+.race-orb{display:block;width:var(--orb);height:var(--orb);min-width:var(--orb);min-height:var(--orb);aspect-ratio:1/1;border-radius:50%;flex-shrink:0}
+:is(#live,#places,#winners) small{font-size:13px;color:#766e8b;font-weight:600;text-align:center}
+:is(#live,#places,#winners) strong,.race-columns span:last-child{text-align:right;font-size:13px;color:#77718a;font-weight:500}
+:is(#live,#places,#winners)>div+div{border-top:1px solid #f0edf5}
+#winners{background:linear-gradient(115deg,#f4efff,#faf8ff);border:1px solid #e6dcfa;border-radius:18px;overflow:hidden}
+#winners>div{min-height:66px;font-size:18px;font-weight:750}
+#winners>div+div{border-color:#e8e1f5}
+#podium .won strong,#podium .won small{color:#684caf;font-weight:750}
+#places .won{background:#f9f7ff}
+#places .won span{color:#523f92;font-weight:750}
+#places{border-bottom:1px solid #eeeaf5}
+.race-columns{min-height:36px;border-radius:9px;background:#f7f6fa;color:#766d86;font-size:12px}
+.race-columns span:nth-child(-n+2){text-align:center}
+#live>div{grid-template-columns:32px var(--orb) minmax(0,1fr) 30px;padding:8px 6px;gap:7px;font-size:14px;min-height:46px}
+#live strong{font-size:11px}
+#live>div:first-child{background:#f2eefc;border-radius:12px;color:#5941a3}
+#live .favorite{box-shadow:inset 3px 0 #c69442;border-radius:9px}
+@media(max-width:700px){
+ #podium{--orb:28px;margin:8px auto}
+ #podium h2{font-size:22px}
+ #race-record{font-size:11px}
+ :is(#places,#winners)>div,.race-columns{grid-template-columns:31px var(--orb) minmax(0,1fr) 24%;gap:7px;padding-inline:5px;font-size:14px}
+ .race-columns{font-size:11px}
+ #winners>div{font-size:15px;min-height:58px}
+ #live{display:flex;overflow-y:hidden;padding:3px;scrollbar-width:none;scroll-snap-type:x proximity}
+ #live>div{scroll-snap-align:start}
+ #live>div{flex:0 0 50%;min-width:0;grid-template-columns:28px var(--orb) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 6px;min-height:0;padding:2px 5px;font-size:13px}
+ #live>div+div{border-top:0}
+ #live .race-orb,#live span{grid-row:1/3;grid-column:2}
+ #live span{grid-column:3;max-height:36px;line-height:18px;overflow:auto}
+ #live strong{text-align:center;font-size:10px}
+ #live small{font-size:12px}
+ #marble #podium .controls{gap:4px}
+ #marble #podium .controls button{font-size:13px;padding:10px 8px}
+}
